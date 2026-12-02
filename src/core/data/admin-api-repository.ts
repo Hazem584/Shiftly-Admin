@@ -141,12 +141,18 @@ export const adminRepository: AdminRepository = {
   deletionPreview: (id, signal) =>
     request(`users/${id}/deletion-preview`, { signal }),
   deleteAccount: (id, confirmation, fingerprint) =>
-    request(`users/${id}`, {
-      method: "DELETE",
-      body: JSON.stringify({ confirmation, fingerprint }),
-    }),
+    request(
+      `users/${id}`,
+      {
+        method: "DELETE",
+        body: JSON.stringify({ confirmation, fingerprint }),
+      },
+      "json",
+      90_000,
+    ),
   deletionJobs: (signal) => request("deletions", { signal }),
-  retryDeletion: (id) => request(`deletions/${id}/retry`, { method: "POST" }),
+  retryDeletion: (id) =>
+    request(`deletions/${id}/retry`, { method: "POST" }, "json", 90_000),
   workspaces: (page, signal) => request(`workspaces?page=${page}`, { signal }),
   audit: (page, signal) => request(`audit?page=${page}`, { signal }),
 };

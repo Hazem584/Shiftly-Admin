@@ -13,8 +13,9 @@ export async function request<T>(
   path: string,
   options: RequestInit = {},
   responseType: "json" | "blob" = "json",
+  timeoutMs?: number,
 ): Promise<T> {
-  const deadline = requestDeadline(options.signal);
+  const deadline = requestDeadline(options.signal, timeoutMs);
   try {
     const { data } = await deadline.run(() => supabase!.auth.getSession());
     if (!data.session) throw new ApiError("UNAUTHORIZED", 401);
