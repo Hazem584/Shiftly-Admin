@@ -2,13 +2,22 @@ import { useAudit } from "../application/useAudit";
 import { useLocale } from "../../../core/i18n/LocaleProvider";
 import { ErrorNotice, Loading } from "../../../shared/ui/Feedback";
 import { Pagination } from "../../../shared/ui/Pagination";
+import { AuditDetailsView } from "./AuditDetailsView";
+
 const actionKeys = {
   SETTINGS_UPDATED: "settingsUpdated",
   USER_SUSPENDED: "userSuspended",
   USER_RESTORED: "userRestored",
   ACCOUNT_DELETION_STARTED: "deletionStarted",
   ACCOUNT_DELETED: "accountDeleted",
+  ALERT_ACKNOWLEDGED: "alertAcknowledged",
+  ALERT_POLICY_UPDATED: "alertPolicyUpdated",
+  RELEASE_UPDATED: "releaseUpdated",
+  ADMIN_ADDED: "adminAdded",
+  ADMIN_UPDATED: "adminUpdated",
+  ADMIN_REMOVED: "adminRemoved",
 } as const;
+
 export function AuditPage({ refresh }: { refresh: number }) {
   const { t, date } = useLocale();
   const state = useAudit(refresh);
@@ -44,42 +53,39 @@ export function AuditPage({ refresh }: { refresh: number }) {
                       <td>
                         <strong>
                           {item.action in actionKeys
-                            ? t(
-                                actionKeys[
-                                  item.action as keyof typeof actionKeys
-                                ],
-                              )
+                            ? t(actionKeys[item.action as keyof typeof actionKeys])
                             : item.action}
                         </strong>
                       </td>
                       <td>
-                        <code>{item.actorId}</code>
+                        <strong>
+                          {item.actorName || item.actorEmail || item.actorId}
+                        </strong>
+                        {(item.actorName || item.actorEmail) && (
+                          <small className="monitor-id">
+                            {item.actorEmail || item.actorId.slice(0, 8)}
+                          </small>
+                        )}
                       </td>
                       <td>
-                        <code>{item.targetId}</code>
+                        <strong>{item.targetLabel || item.targetId}</strong>
+                        {item.targetLabel && (
+                          <small className="monitor-id" title={item.targetId}>
+                            {item.targetId}
+                          </small>
+                        )}
                       </td>
                       <td>{date(item.createdAt)}</td>
                       <td>
-                        <details>
-                          <summary>{t("view")}</summary>
-                          <pre dir="ltr">
-                            {JSON.stringify(item.details, null, 2)}
-                          </pre>
-                        </details>
+                        <AuditDetailsView details={item.details} />
                       </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
-              {!state.data?.length && (
-                <div className="empty">{t("emptyAudit")}</div>
-              )}
+              {!state.data?.length && <div className="empty">{t("emptyAudit")}</div>}
             </div>
-            <Pagination
-              page={page}
-              hasNext={state.data?.length === 50}
-              onPage={setPage}
-            />
+            <Pagination page={page} hasNext={state.data?.length === 50} onPage={setPage} />
           </>
         )
       )}

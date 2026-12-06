@@ -7,6 +7,7 @@ import { RefreshCw } from "lucide-react";
 import { useLocale } from "../core/i18n/LocaleProvider";
 import { useAdminRepository } from "./ServicesProvider";
 import { useResource } from "../shared/hooks/useResource";
+import { ADMIN_AUTO_REFRESH_MS } from "../shared/constants/refresh";
 import { ErrorNotice, Loading } from "../shared/ui/Feedback";
 import { Sidebar } from "./layout/Sidebar";
 import { Topbar } from "./layout/Topbar";
@@ -53,7 +54,10 @@ export function Dashboard({ session }: { session: Session }) {
   }, []);
 
   useEffect(() => {
-    const timer = setInterval(() => setRefresh((n) => n + 1), 60_000);
+    const timer = setInterval(
+      () => setRefresh((n) => n + 1),
+      ADMIN_AUTO_REFRESH_MS,
+    );
     return () => clearInterval(timer);
   }, []);
   function navigate(next: PageId) {

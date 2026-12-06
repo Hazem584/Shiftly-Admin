@@ -44,4 +44,6 @@ export interface DeletionJob extends DeletionResult {
   createdAt: string;
   updatedAt: string;
   errorCode: string | null;
+  userFullName?: string | null;
+  userEmail?: string | null;
 }

@@ -11,6 +11,8 @@ export interface RequestLog {
   status: number;
   durationMs: number;
   userId: string | null;
+  userFullName?: string | null;
+  userEmail?: string | null;
 }
 export interface RequestMetrics extends Paged<RequestLog> {
   summary: { total: number; errors: number; averageMs: number; p95Ms: number };
@@ -41,11 +43,17 @@ export interface AppErrorLog {
   id: string;
   sessionId: string;
   userId: string;
+  userFullName?: string | null;
+  userEmail?: string | null;
   createdAt: string;
   kind: string;
   message: string;
   stack: string;
   requestId: string | null;
+  method?: string | null;
+  route?: string | null;
+  status?: number | null;
+  durationMs?: number | null;
 }
 export interface AppRelease {
   testerVerified?: boolean;

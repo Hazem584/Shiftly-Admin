@@ -38,7 +38,15 @@ export function DeletionQueue({ refresh }: { refresh: number }) {
             {state.data?.map((job) => (
               <tr key={job.profileId}>
                 <td>
-                  <code>{job.profileId}</code>
+                  <strong>
+                    {job.userFullName || job.userEmail || t("deletedUser")}
+                  </strong>
+                  {job.userFullName && job.userEmail && (
+                    <small className="monitor-id">{job.userEmail}</small>
+                  )}
+                  <small className="monitor-id" title={job.profileId}>
+                    {job.profileId.slice(0, 8)}…
+                  </small>
                 </td>
                 <td>
                   <span

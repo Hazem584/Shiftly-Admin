@@ -379,6 +379,20 @@ export const en = {
     "The account cannot access the application while cleanup is pending.",
   deletionError:
     "Cleanup could not finish. Continue it from the deletion progress list.",
+  deletedUser: "Deleted account",
+  anonymousRequest: "Anonymous",
+  noExtraDetails: "No additional details recorded.",
+  alertAcknowledged: "Alert acknowledged",
+  alertPolicyUpdated: "Alert policy updated",
+  releaseUpdated: "App release updated",
+  adminAdded: "Administrator added",
+  adminUpdated: "Administrator updated",
+  adminRemoved: "Administrator removed",
+  endpoint: "Endpoint",
+  explanation: "Explanation",
+  viewUserErrors: "View user errors",
+  affectedUser: "Affected user",
+  filteredByUser: "Filtered to user",
 } as const;
 
 export type MessageKey = keyof typeof en;

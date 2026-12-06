@@ -3,13 +3,17 @@ export interface AlertSample {
   id?: string;
   requestId?: string;
   userId?: string | null;
+  userFullName?: string | null;
+  userEmail?: string | null;
   workspaceId?: string;
+  method?: string | null;
   route?: string;
   status?: number;
   durationMs?: number;
   createdAt: string;
   type?: string;
   kind?: string;
+  message?: string | null;
   sessionId?: string;
 }
 export interface OperationalAlert {

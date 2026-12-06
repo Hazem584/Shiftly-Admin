@@ -3,13 +3,13 @@ import { useAdminRepository } from "../../../app/ServicesProvider";
 import { useLocale } from "../../../core/i18n/LocaleProvider";
 import { useResource } from "../../../shared/hooks/useResource";
 import { ErrorNotice, Loading } from "../../../shared/ui/Feedback";
-import { Pagination } from "../../../shared/ui/Pagination";
 import { MonitoringFilter } from "./MonitoringFilter";
+import { RequestLogTable } from "./RequestLogTable";
 import type { MonitoringQuery } from "../domain/models";
 import "./monitoring.css";
 export function RequestsPage({ refresh }: { refresh: number }) {
   const repository = useAdminRepository();
-  const { t, number, date } = useLocale();
+  const { t, number } = useLocale();
   const [query, setQuery] = useState<MonitoringQuery>({
     page: 1,
     period: "day",
@@ -139,55 +139,12 @@ export function RequestsPage({ refresh }: { refresh: number }) {
                 </table>
               </div>
             </section>
-            <section className="panel">
-              <h2 className="monitor-title">{t("requestLog")}</h2>
-              <div className="table-scroll">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>{t("time")}</th>
-                      <th>{t("method")}</th>
-                      <th>{t("route")}</th>
-                      <th>{t("status")}</th>
-                      <th>{t("latency")}</th>
-                      <th>{t("requestId")}</th>
-                      <th>{t("user")}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {data.items.map((row) => (
-                      <tr key={row.id}>
-                        <td>{date(row.createdAt)}</td>
-                        <td>{row.method}</td>
-                        <td>
-                          <code dir="ltr">{row.route}</code>
-                        </td>
-                        <td>
-                          <span
-                            className={row.status >= 400 ? "monitor-error" : ""}
-                          >
-                            {row.status}
-                          </span>
-                        </td>
-                        <td>{number(row.durationMs)}</td>
-                        <td>
-                          <code>{row.requestId}</code>
-                        </td>
-                        <td>
-                          <code>{row.userId ?? "—"}</code>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-                {!data.items.length && <p className="empty">{t("noLogs")}</p>}
-              </div>
-              <Pagination
-                page={query.page}
-                hasNext={data.hasNext}
-                onPage={(page) => setQuery((q) => ({ ...q, page }))}
-              />
-            </section>
+            <RequestLogTable
+              items={data.items}
+              page={query.page}
+              hasNext={data.hasNext}
+              onPage={(page) => setQuery((q) => ({ ...q, page }))}
+            />
           </>
         )
       )}

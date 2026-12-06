@@ -12,6 +12,7 @@ import { usePermissions } from "../../../core/auth/admin-access";
 import { useLocale } from "../../../core/i18n/LocaleProvider";
 import type { MessageKey } from "../../../core/i18n/messages";
 import { useResource } from "../../../shared/hooks/useResource";
+import { ADMIN_AUTO_REFRESH_MS } from "../../../shared/constants/refresh";
 import type { AlertFeed } from "../domain/models";
 interface AlertsContextValue {
   data: AlertFeed | null;
@@ -45,7 +46,10 @@ export function AlertsProvider({
   const loaded = useRef(false);
   useEffect(() => {
     if (!can("alerts.read")) return;
-    const timer = setInterval(() => setTick((n) => n + 1), 30000);
+    const timer = setInterval(
+      () => setTick((n) => n + 1),
+      ADMIN_AUTO_REFRESH_MS,
+    );
     return () => clearInterval(timer);
   }, [can("alerts.read")]);
   useEffect(() => {
