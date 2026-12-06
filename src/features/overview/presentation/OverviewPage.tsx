@@ -8,6 +8,7 @@ import { UsersPage } from "../../users/presentation/UsersPage";
 import { StatusBanner } from "./StatusBanner";
 import { StatisticsGrid } from "./StatisticsGrid";
 import { QuickActions } from "./QuickActions";
+import { RetentionFunnelPanel } from "./RetentionFunnelPanel";
 export function OverviewPage({
   refresh,
   onNavigate,
@@ -27,6 +28,7 @@ export function OverviewPage({
         onManage={() => onNavigate("settings")}
       />
       <StatisticsGrid data={state.data} />
+      <RetentionFunnelPanel refresh={refresh} />
       <div className="overview-grid">
         <QuickActions onNavigate={onNavigate} />
         <section className="panel health-panel">

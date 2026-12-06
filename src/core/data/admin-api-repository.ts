@@ -106,6 +106,7 @@ export const adminRepository: AdminRepository = {
     }),
   authorize: (signal) => request("me", { signal }),
   overview: (signal) => request("overview", { signal }),
+  retention: (signal) => request("retention", { signal }),
   settings: (signal) => request("settings", { signal }),
   saveSettings: ({
     mode,

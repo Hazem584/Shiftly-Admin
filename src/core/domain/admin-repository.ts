@@ -14,6 +14,7 @@ import type {
   SupportTicket,
 } from "../../features/support/domain/models";
 import type { Overview, Settings } from "../../features/platform/domain/models";
+import type { RetentionAnalytics } from "../../features/overview/domain/retention";
 import type { AppIconCatalog } from "../../features/app-icons/domain/models";
 import type {
   User,
@@ -75,6 +76,7 @@ export interface AdminRepository {
   saveRelease(release: AppRelease): Promise<AppRelease>;
   authorize(signal?: AbortSignal): Promise<AdminAccess>;
   overview(signal?: AbortSignal): Promise<Overview>;
+  retention?(signal?: AbortSignal): Promise<RetentionAnalytics>;
   settings(signal?: AbortSignal): Promise<Settings>;
   saveSettings(settings: Settings): Promise<Settings>;
   users(query: UsersQuery, signal?: AbortSignal): Promise<UsersPage>;

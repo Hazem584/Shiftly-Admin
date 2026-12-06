@@ -393,6 +393,23 @@ export const en = {
   viewUserErrors: "View user errors",
   affectedUser: "Affected user",
   filteredByUser: "Filtered to user",
+  retentionTitle: "Retention & activation funnel",
+  retentionSubtitle: "Daily/weekly active usage and where new companies stop during setup.",
+  dauUsers: "DAU (Users · 24h)",
+  wauUsers: "WAU (Users · 7d)",
+  dauWorkspaces: "DAU (Workspaces · 24h)",
+  wauWorkspaces: "WAU (Workspaces · 7d)",
+  activationFunnel: "Workspace activation funnel",
+  funnelSignedUp: "1. Signed up",
+  funnelSetup: "2. Added location or shift",
+  funnelEmployees: "3. Added employees",
+  funnelAttendance: "4. Recorded attendance",
+  stalledWorkspaces: "Stalled workspaces (no attendance yet)",
+  stalledNoSetup: "No location or shift",
+  stalledNoEmployees: "No employees added",
+  stalledNoAttendance: "No attendance yet",
+  allWorkspacesActive: "All workspaces have recorded attendance.",
+  stoppedAt: "Stopped at",
 } as const;
 
 export type MessageKey = keyof typeof en;
