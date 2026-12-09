@@ -16,6 +16,10 @@ export function Modal({
 }) {
   const id = useId();
   const ref = useRef<HTMLElement>(null);
+  const busyRef = useRef(busy);
+  const onCloseRef = useRef(onClose);
+  busyRef.current = busy;
+  onCloseRef.current = onClose;
   const { t } = useLocale();
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
@@ -24,7 +28,7 @@ export function Modal({
     ref.current?.focus();
     function keydown(event: KeyboardEvent) {
       if (event.key === "Escape") {
-        if (!busy) onClose();
+        if (!busyRef.current) onCloseRef.current();
         return;
       }
       if (event.key !== "Tab") return;
@@ -53,7 +57,7 @@ export function Modal({
       document.removeEventListener("keydown", keydown);
       previous?.focus();
     };
-  }, [busy, onClose]);
+  }, []);
   return (
     <div className="modal-backdrop">
       <section

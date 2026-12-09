@@ -44,9 +44,9 @@ export function SupportPage({ refresh }: { refresh: number }) {
           </select>
         </label>
         <ErrorNotice error={state.error} />
-        {!state.data ? (
+        {!state.data && !state.error ? (
           <Loading />
-        ) : (
+        ) : state.data ? (
           <>
             <div className="table-scroll">
               <table>
@@ -95,7 +95,7 @@ export function SupportPage({ refresh }: { refresh: number }) {
               onPage={setPage}
             />
           </>
-        )}
+        ) : null}
       </section>
       {selected && (
         <SupportDetails

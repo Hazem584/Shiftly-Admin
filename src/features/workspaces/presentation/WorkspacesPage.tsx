@@ -41,7 +41,7 @@ export function WorkspacesPage({ refresh }: { refresh: number }) {
                           </span>
                         </div>
                       </td>
-                      <td>{w.creator.fullName || w.creator.email || "â€”"}</td>
+                      <td>{w.creator.fullName || w.creator.email || "—"}</td>
                       <td>{number(w._count.memberships)}</td>
                       <td>
                         {w.geofenceMode ?? "OFF"}

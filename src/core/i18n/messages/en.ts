@@ -45,9 +45,7 @@ export const en = {
   alertMinChats: "Minimum message sends",
   alertBacklog: "Queued notifications older than two minutes",
   alertOldest: "Oldest unsent notification (seconds)",
-  alertOpenSessions: "View user sessions",
-  alertAppCases: "Application error cases",
-  alertMetrics: "Signal measurements",
+
   supportIntro:
     "Manage employee reports, assign a responsible person and keep replies in one place.",
   supportStatus_OPEN: "Open",
@@ -68,8 +66,7 @@ export const en = {
   supportEmpty: "No support reports match this filter.",
   supportStaff: "Support team",
   supportDetails: "Report details",
-  supportChangeSaved: "Report updated.",
-  supportReplySaved: "Reply sent.",
+
   "permission_overview.read": "View overview",
   "permission_users.read": "View users",
   "permission_users.manage": "Suspend and restore users",
@@ -145,11 +142,9 @@ export const en = {
   onlineNow: "Online now",
   offlineNow: "Offline / background",
   sessionNote:
-    "Online means a foreground heartbeat in the last 90 seconds. Refreshes every 30 seconds. Anonymous startup errors are not collected.",
+    "Online means a foreground heartbeat in the last 90 seconds. Refreshes every 15 minutes. Anonymous startup errors are not collected.",
   viewUserLogs: "View user logs",
   errorLogs: "Application errors",
-  errorKind: "Source",
-  stackTrace: "Stack trace",
   sessionId: "Session ID",
   releaseDescription:
     "Publish a message and Firebase App Distribution tester link before app entry. Increase the build number for every release.",
@@ -222,7 +217,7 @@ export const en = {
   latestUsersDetail: "The most recent accounts on your platform",
   viewAll: "View all",
   loading: "Loading…",
-  verifying: "Verifying administrator access…",
+
   restoring: "Restoring session…",
   emptyUsers: "No matching accounts found.",
   emptyWorkspaces: "No workspaces yet.",
@@ -353,7 +348,7 @@ export const en = {
   ownedWorkspaces: "Owned workspaces",
   dependentRecords: "Dependent records",
   storedFiles: "Stored files",
-  affectedMembers: "Other members affected",
+
   deleteSharedWarning:
     "Shared workspaces owned by this account will also be deleted. Other members lose the data in those workspaces; their own accounts remain.",
   deleteDependencyWarning:
@@ -385,11 +380,12 @@ export const en = {
   alertAcknowledged: "Alert acknowledged",
   alertPolicyUpdated: "Alert policy updated",
   releaseUpdated: "App release updated",
-  adminAdded: "Administrator added",
-  adminUpdated: "Administrator updated",
-  adminRemoved: "Administrator removed",
+  adminAccessUpdated: "Administrator access updated",
+  supportReportUpdated: "Support ticket updated",
+  appIconUploaded: "App icon uploaded",
+  appIconSelected: "App icon selected",
   endpoint: "Endpoint",
-  explanation: "Explanation",
+
   viewUserErrors: "View user errors",
   affectedUser: "Affected user",
   filteredByUser: "Filtered to user",

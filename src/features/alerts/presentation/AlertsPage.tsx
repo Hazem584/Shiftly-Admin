@@ -59,9 +59,9 @@ export function AlertsPage({
           )}
         </button>
       )}
-      {!feed.data ? (
+      {!feed.data && !feed.error ? (
         <Loading />
-      ) : (
+      ) : feed.data ? (
         <div className="operations-grid">
           <section className="panel">
             <p className="muted">
@@ -102,7 +102,7 @@ export function AlertsPage({
             />
           )}
         </div>
-      )}
+      ) : null}
       {target && (
         <AlertDetails
           alert={target}

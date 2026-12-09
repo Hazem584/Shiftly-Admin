@@ -43,7 +43,7 @@ export function usePermissions() {
     can: (p: Permission) => access?.permissions?.includes(p) ?? false,
   };
 }
-export const permissionDependencies: Partial<Record<Permission, Permission>> = {
+const permissionDependencies: Partial<Record<Permission, Permission>> = {
   "users.manage": "users.read",
   "accounts.delete": "users.read",
   "settings.write": "settings.read",

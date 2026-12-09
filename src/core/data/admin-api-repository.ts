@@ -129,11 +129,7 @@ export const adminRepository: AdminRepository = {
         revision,
       }),
     }),
-  users: (query, signal) =>
-    request(
-      `users?${new URLSearchParams(Object.entries(query).map(([k, v]) => [k, String(v)]))}`,
-      { signal },
-    ),
+  users: (query, signal) => request(queryPath("users", query), { signal }),
   setAccess: (user, reason) =>
     request(`users/${user.id}/access`, {
       method: "PATCH",

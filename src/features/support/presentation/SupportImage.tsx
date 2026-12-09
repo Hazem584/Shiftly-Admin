@@ -17,6 +17,7 @@ export function SupportImage({ id }: { id: string }) {
   }, [image]);
   async function load() {
     if (loading) return;
+    setError(null);
     setLoading(true);
     try {
       setImage(await repo.supportImage(id));

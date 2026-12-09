@@ -45,9 +45,7 @@ export const ar: Record<MessageKey, string> = {
   alertMinChats: "أقل عدد رسائل مرسلة",
   alertBacklog: "إشعارات منتظرة من أكتر من دقيقتين",
   alertOldest: "عمر أقدم إشعار لم يُرسل بالثواني",
-  alertOpenSessions: "شوف جلسات المستخدم",
-  alertAppCases: "حالات أخطاء التطبيق",
-  alertMetrics: "قياسات الحالة",
+
   supportIntro:
     "تابع بلاغات الموظفين، وحدّد مسؤول، وخلي الردود كلها في مكان واحد.",
   supportStatus_OPEN: "مفتوح",
@@ -68,8 +66,7 @@ export const ar: Record<MessageKey, string> = {
   supportEmpty: "مفيش بلاغات مطابقة للفلاتر.",
   supportStaff: "فريق الدعم",
   supportDetails: "تفاصيل البلاغ",
-  supportChangeSaved: "تم تحديث البلاغ.",
-  supportReplySaved: "تم إرسال الرد.",
+
   "permission_overview.read": "عرض الملخص",
   "permission_users.read": "عرض المستخدمين",
   "permission_users.manage": "إيقاف وتفعيل المستخدمين",
@@ -145,11 +142,9 @@ export const ar: Record<MessageKey, string> = {
   onlineNow: "متصل الآن",
   offlineNow: "غير متصل / في الخلفية",
   sessionNote:
-    "متصل يعني وصول نبضة من التطبيق في الواجهة خلال آخر ٩٠ ثانية. تتحدث البيانات كل ٣٠ ثانية. لا تُجمع أخطاء بدء التشغيل قبل تسجيل الدخول.",
+    "متصل يعني وصول نبضة من التطبيق في الواجهة خلال آخر ٩٠ ثانية. تتحدث البيانات كل ١٥ دقيقة. لا تُجمع أخطاء بدء التشغيل قبل تسجيل الدخول.",
   viewUserLogs: "عرض لوجات المستخدم",
   errorLogs: "أخطاء التطبيق",
-  errorKind: "المصدر",
-  stackTrace: "تفاصيل الخطأ",
   sessionId: "معرّف الجلسة",
   releaseDescription:
     "انشر رسالة ورابط إصدار Firebase App Distribution قبل دخول التطبيق. زوّد رقم البناء مع كل إصدار.",
@@ -221,7 +216,7 @@ export const ar: Record<MessageKey, string> = {
   latestUsersDetail: "آخر الحسابات المسجّلة على المنصة",
   viewAll: "عرض الجميع",
   loading: "جارٍ التحميل…",
-  verifying: "جارٍ التحقق من صلاحيات الإدارة…",
+
   restoring: "جارٍ استعادة الجلسة…",
   emptyUsers: "لا توجد حسابات مطابقة للبحث.",
   emptyWorkspaces: "لا توجد مساحات عمل بعد.",
@@ -348,7 +343,7 @@ export const ar: Record<MessageKey, string> = {
   ownedWorkspaces: "مساحات العمل المملوكة",
   dependentRecords: "سجلات مرتبطة",
   storedFiles: "ملفات محفوظة",
-  affectedMembers: "أعضاء آخرون متأثرون",
+
   deleteSharedWarning:
     "ستُحذف مساحات العمل المملوكة لهذا الحساب حتى لو كان لها أعضاء آخرون. سيفقدون بيانات تلك المساحات، وتظل حساباتهم موجودة.",
   deleteDependencyWarning:
@@ -376,11 +371,12 @@ export const ar: Record<MessageKey, string> = {
   alertAcknowledged: "تأكيد استلام التنبيه",
   alertPolicyUpdated: "تحديث سياسة التنبيهات",
   releaseUpdated: "تحديث إصدار التطبيق",
-  adminAdded: "إضافة مسؤول",
-  adminUpdated: "تعديل صلاحيات مسؤول",
-  adminRemoved: "إزالة مسؤول",
+  adminAccessUpdated: "تحديث صلاحيات مسؤول",
+  supportReportUpdated: "تحديث تذكرة دعم",
+  appIconUploaded: "رفع أيقونة تطبيق",
+  appIconSelected: "اختيار أيقونة تطبيق",
   endpoint: "المسار (Endpoint)",
-  explanation: "التفسير",
+
   viewUserErrors: "عرض أخطاء المستخدم",
   affectedUser: "المستخدم المتأثر",
   filteredByUser: "مفلتر على المستخدم",

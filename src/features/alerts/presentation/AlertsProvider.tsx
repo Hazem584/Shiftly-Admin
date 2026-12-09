@@ -28,9 +28,11 @@ const Context = createContext<AlertsContextValue>({
 });
 export function AlertsProvider({
   children,
+  refresh = 0,
   onOpen,
 }: {
   children: ReactNode;
+  refresh?: number;
   onOpen: (id?: string) => void;
 }) {
   const repo = useAdminRepository();
@@ -40,7 +42,7 @@ export function AlertsProvider({
   const resource = useResource(
     useCallback((s) => repo.alerts(s), [repo]),
     can("alerts.read"),
-    tick,
+    tick + refresh,
   );
   const seen = useRef(new Set<string>());
   const loaded = useRef(false);

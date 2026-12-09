@@ -1,4 +1,5 @@
 import { useLocale } from "../../../core/i18n/LocaleProvider";
+import { ErrorNotice } from "../../../shared/ui/Feedback";
 import { useRetention } from "../application/useRetention";
 import { StalledWorkspacesTable } from "./StalledWorkspacesTable";
 
@@ -6,6 +7,7 @@ export function RetentionFunnelPanel({ refresh }: { refresh: number }) {
   const { t, number } = useLocale();
   const state = useRetention(refresh);
   const data = state.data;
+  if (state.error) return <ErrorNotice error={state.error} />;
   if (!data) return null;
 
   const total = Math.max(data.funnel.totalWorkspaces, 1);

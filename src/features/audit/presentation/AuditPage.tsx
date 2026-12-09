@@ -13,9 +13,10 @@ const actionKeys = {
   ALERT_ACKNOWLEDGED: "alertAcknowledged",
   ALERT_POLICY_UPDATED: "alertPolicyUpdated",
   RELEASE_UPDATED: "releaseUpdated",
-  ADMIN_ADDED: "adminAdded",
-  ADMIN_UPDATED: "adminUpdated",
-  ADMIN_REMOVED: "adminRemoved",
+  ADMIN_ACCESS_UPDATED: "adminAccessUpdated",
+  SUPPORT_REPORT_UPDATED: "supportReportUpdated",
+  APP_ICON_UPLOADED: "appIconUploaded",
+  APP_ICON_SELECTED: "appIconSelected",
 } as const;
 
 export function AuditPage({ refresh }: { refresh: number }) {

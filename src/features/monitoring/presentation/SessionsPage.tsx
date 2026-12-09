@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAdminRepository } from "../../../app/ServicesProvider";
 import { useLocale } from "../../../core/i18n/LocaleProvider";
-import { ADMIN_AUTO_REFRESH_MS } from "../../../shared/constants/refresh";
 import { useResource } from "../../../shared/hooks/useResource";
 import { ErrorNotice, Loading } from "../../../shared/ui/Feedback";
 import { Pagination } from "../../../shared/ui/Pagination";
@@ -21,15 +20,10 @@ export function SessionsPage({
   const [userId, setUserId] = useState(initialUserId);
   const [page, setPage] = useState(1);
   const [errorPage, setErrorPage] = useState(1);
-  const [tick, setTick] = useState(0);
   const errorsRef = useRef<HTMLElement>(null);
   const scrollToErrors = () =>
     setTimeout(() => errorsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
 
-  useEffect(() => {
-    const timer = setInterval(() => setTick((n) => n + 1), ADMIN_AUTO_REFRESH_MS);
-    return () => clearInterval(timer);
-  }, []);
   useEffect(() => {
     if (initialUserId) scrollToErrors();
   }, [initialUserId]);
@@ -37,12 +31,12 @@ export function SessionsPage({
   const sessions = useResource(
     useCallback((s) => repository.sessions({ page, userId }, s), [repository, page, userId]),
     true,
-    `${refresh}:${tick}`,
+    refresh,
   );
   const errors = useResource(
     useCallback((s) => repository.errors({ page: errorPage, userId }, s), [repository, errorPage, userId]),
     true,
-    `${refresh}:${tick}`,
+    refresh,
   );
   function filter(value: string, scroll = false) {
     setUserId(value);

@@ -39,9 +39,9 @@ export function SupportDetails({
   return (
     <Modal title={t("supportDetails")} onClose={onClose}>
       <ErrorNotice error={state.error} />
-      {!ticket ? (
+      {!ticket && !state.error ? (
         <Loading />
-      ) : (
+      ) : ticket ? (
         <>
           <h3>{ticket.title}</h3>
           <p className="preserve-lines">{ticket.description}</p>
@@ -89,7 +89,7 @@ export function SupportDetails({
             <SupportReplyForm id={id} onSent={changed} />
           )}
         </>
-      )}
+      ) : null}
     </Modal>
   );
 }

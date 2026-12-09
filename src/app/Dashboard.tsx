@@ -61,6 +61,7 @@ export function Dashboard({ session }: { session: Session }) {
     return () => clearInterval(timer);
   }, []);
   function navigate(next: PageId) {
+    if (next !== "sessions") setMonitorUserId("");
     setPage(next);
     setMobile(false);
   }
@@ -70,7 +71,7 @@ export function Dashboard({ session }: { session: Session }) {
   }
   return (
     <AdminAccessProvider access={access}>
-      <AlertsProvider key={session.user.id} onOpen={openAlerts}>
+      <AlertsProvider key={session.user.id} refresh={refresh} onOpen={openAlerts}>
         <div className="shell">
           <Sidebar
             page={page}
@@ -100,7 +101,7 @@ export function Dashboard({ session }: { session: Session }) {
                     )}
                   </p>
                 </div>
-                {page !== "settings" && (
+                {page !== "settings" && page !== "releases" && (
                   <button className="secondary" onClick={reload}>
                     <RefreshCw size={16} />
                     {t("refresh")}
@@ -157,7 +158,8 @@ export function Dashboard({ session }: { session: Session }) {
                         selectedId={alertId}
                         onUser={(id) => {
                           setMonitorUserId(id);
-                          navigate("sessions");
+                          setPage("sessions");
+                          setMobile(false);
                         }}
                       />
                     )}
