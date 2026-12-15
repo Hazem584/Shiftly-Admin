@@ -15,7 +15,6 @@ import type {
 } from "../../features/support/domain/models";
 import type { Overview, Settings } from "../../features/platform/domain/models";
 import type { RetentionAnalytics } from "../../features/overview/domain/retention";
-import type { AppIconCatalog } from "../../features/app-icons/domain/models";
 import type {
   User,
   UsersPage,
@@ -57,9 +56,6 @@ export interface AdminRepository {
     },
   ): Promise<unknown>;
   supportImage(id: string, signal?: AbortSignal): Promise<Blob>;
-  appIcons(signal?: AbortSignal): Promise<AppIconCatalog>;
-  uploadAppIcon(name: string, image: Blob): Promise<{ key: string }>;
-  selectAppIcon(key: string, revision: number): Promise<unknown>;
   requests(
     query: MonitoringQuery,
     signal?: AbortSignal,

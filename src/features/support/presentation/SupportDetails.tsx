@@ -63,7 +63,7 @@ export function SupportDetails({
           {ticket.hasImage && <SupportImage id={id} />}
           {can("support.manage") && (
             <SupportAssignmentForm
-              key={ticket.revision}
+              key={ticket.id}
               ticket={ticket}
               onSaved={changed}
             />

@@ -1,10 +1,9 @@
 import { usePermissions } from "../../../core/auth/admin-access";
-import { ArrowUpLeft, ChevronLeft } from "lucide-react";
+import { ArrowUpLeft } from "lucide-react";
 import { useOverview } from "../application/useOverview";
 import type { PageId } from "../../../app/navigation";
 import { useLocale } from "../../../core/i18n/LocaleProvider";
 import { ErrorNotice, Loading } from "../../../shared/ui/Feedback";
-import { UsersPage } from "../../users/presentation/UsersPage";
 import { StatusBanner } from "./StatusBanner";
 import { StatisticsGrid } from "./StatisticsGrid";
 import { QuickActions } from "./QuickActions";
@@ -44,26 +43,11 @@ export function OverviewPage({
               onClick={() => onNavigate("settings")}
             >
               {t("editMessage")}
-              <ArrowUpLeft size={16} />
+              <ArrowUpLeft className="directional" size={16} />
             </button>
           )}
         </section>
       </div>
-      {can("users.read") && (
-        <section className="panel">
-          <div className="panel-heading">
-            <div>
-              <h2>{t("latestUsers")}</h2>
-              <p>{t("latestUsersDetail")}</p>
-            </div>
-            <button className="text-button" onClick={() => onNavigate("users")}>
-              {t("viewAll")}
-              <ChevronLeft className="directional" size={16} />
-            </button>
-          </div>
-          <UsersPage compact refresh={refresh} />
-        </section>
-      )}
     </>
   );
 }

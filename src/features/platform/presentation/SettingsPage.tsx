@@ -1,6 +1,6 @@
 import { usePermissions } from "../../../core/auth/admin-access";
 import { useState, type FormEvent } from "react";
-import { Check, Save, ShieldCheck } from "lucide-react";
+import { Check, RefreshCw, Save, ShieldCheck } from "lucide-react";
 import { useLocale } from "../../../core/i18n/LocaleProvider";
 import { ErrorNotice, Loading } from "../../../shared/ui/Feedback";
 import { Modal } from "../../../shared/ui/Modal";
@@ -8,7 +8,6 @@ import { usePlatformSettings } from "../application/usePlatformSettings";
 import { modeKeys } from "../domain/models";
 import { ServiceSettingsForm } from "./ServiceSettingsForm";
 import { AnnouncementSettings } from "./AnnouncementSettings";
-import { PhonePreview } from "./PhonePreview";
 export function SettingsPage({ onSaved }: { onSaved: () => void }) {
   const state = usePlatformSettings(onSaved);
   const { can } = usePermissions();
@@ -30,18 +29,13 @@ export function SettingsPage({ onSaved }: { onSaved: () => void }) {
         className="permission-fieldset"
         disabled={!can("settings.write")}
       >
-        <div className="settings-grid">
-          <div>
-            <ServiceSettingsForm settings={settings} onChange={state.change} />
-            <AnnouncementSettings settings={settings} onChange={state.change} />
+        <div className="settings-stack">
+          <ServiceSettingsForm settings={settings} onChange={state.change} />
+          <AnnouncementSettings settings={settings} onChange={state.change} />
+          <div className="settings-note">
+            <ShieldCheck size={21} />
+            <p>{t("adminAlwaysAvailable")}</p>
           </div>
-          <aside>
-            <PhonePreview settings={settings} />
-            <div className="settings-note">
-              <ShieldCheck size={21} />
-              <p>{t("adminAlwaysAvailable")}</p>
-            </div>
-          </aside>
         </div>
         <ErrorNotice error={state.error} />
         {state.success && (
@@ -52,6 +46,15 @@ export function SettingsPage({ onSaved }: { onSaved: () => void }) {
         )}
         <div className="save-bar">
           <span>{t("affectsEveryone")}</span>
+          <button
+            type="button"
+            className="secondary"
+            disabled={state.busy}
+            onClick={() => window.location.reload()}
+          >
+            <RefreshCw size={16} />
+            {t("refresh")}
+          </button>
           <button type="submit" className="primary" disabled={state.busy}>
             <Save size={18} />
             {t(state.busy ? "saving" : "save")}

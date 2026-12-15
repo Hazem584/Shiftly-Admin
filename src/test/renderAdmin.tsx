@@ -20,13 +20,6 @@ export function repository(
     replySupport: vi.fn(),
     updateSupport: vi.fn(),
     supportImage: vi.fn(),
-    appIcons: vi.fn(async () => ({
-      revision: 0,
-      activeKey: "default",
-      icons: [],
-    })),
-    uploadAppIcon: vi.fn(),
-    selectAppIcon: vi.fn(),
     requests: vi.fn(),
     sessions: vi.fn(),
     errors: vi.fn(),

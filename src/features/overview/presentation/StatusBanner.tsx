@@ -33,7 +33,7 @@ export function StatusBanner({
       {can("settings.read") && (
         <button onClick={onManage}>
           {t("manageStatus")}
-          <ArrowUpLeft size={17} />
+          <ArrowUpLeft className="directional" size={17} />
         </button>
       )}
     </section>

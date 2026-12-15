@@ -173,6 +173,7 @@ export const en = {
   signOut: "Sign out",
   dashboard: "Dashboard",
   connected: "Connected to platform",
+  offline: "Offline",
   refresh: "Refresh data",
   overviewTitle: "Your platform, at a glance",
   overviewSubtitle:

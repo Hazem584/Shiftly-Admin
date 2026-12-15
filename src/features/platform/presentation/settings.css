@@ -1,7 +1,6 @@
-.settings-grid {
+.settings-stack {
   display: grid;
-  grid-template-columns: minmax(0, 1.65fr) minmax(270px, 1fr);
-  gap: 24px;
+  grid-template-columns: minmax(0, 1fr);
 }
 .settings-panel {
   padding: 0 24px 24px;
@@ -86,93 +85,6 @@
   height: 18px;
   accent-color: #37784b;
 }
-.phone-panel {
-  padding-bottom: 20px;
-}
-.phone {
-  width: 228px;
-  min-height: 393px;
-  border: 5px solid #e1e6df;
-  border-radius: 29px;
-  margin: 8px auto 20px;
-  padding: 20px 17px;
-  background: #fafcf9;
-  position: relative;
-  overflow: hidden;
-}
-.phone-notch {
-  height: 13px;
-  width: 70px;
-  background: #e1e6df;
-  border-radius: 0 0 10px 10px;
-  position: absolute;
-  top: 0;
-  left: calc(50% - 35px);
-}
-.phone-brand {
-  text-align: center;
-  font-family: Arial, sans-serif;
-  font-size: 23px;
-  font-weight: 800;
-  color: #346649;
-  letter-spacing: -1px;
-  margin: 10px 0 25px;
-}
-.phone-welcome {
-  font-size: 14px;
-  margin: 15px 0;
-}
-.skeleton-line {
-  height: 10px;
-  background: #e9eee6;
-  border-radius: 4px;
-  margin-top: 24px;
-}
-.skeleton-line.short {
-  width: 65%;
-  margin-top: 10px;
-}
-.skeleton-card {
-  height: 100px;
-  background: #eef2eb;
-  border-radius: 10px;
-  margin-top: 28px;
-}
-.phone-message {
-  text-align: center;
-  padding-top: 14px;
-}
-.phone-message h3 {
-  font-size: 15px;
-  margin: 15px 0 8px;
-  overflow-wrap: anywhere;
-}
-.phone-message p {
-  font-size: 10px;
-  color: #8a998b;
-  overflow-wrap: anywhere;
-  white-space: pre-line;
-}
-.phone-message small {
-  display: block;
-  overflow-wrap: anywhere;
-  font-size: 9px;
-  margin-top: 15px;
-}
-.phone-retry {
-  display: block;
-  background: #3a744d;
-  color: white;
-  border-radius: 5px;
-  padding: 7px;
-  font-size: 10px;
-  margin-top: 24px;
-}
-.preview-note {
-  font-size: 10px;
-  text-align: center;
-  padding-inline: 18px;
-}
 .settings-note {
   display: flex;
   align-items: flex-start;
@@ -218,9 +130,6 @@
 }
 .settings-note p {
   font-size: 12px;
-}
-.preview-note {
-  font-size: 11px;
 }
 .save-bar .primary {
   min-width: 155px;

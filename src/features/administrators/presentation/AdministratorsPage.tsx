@@ -159,6 +159,7 @@ export function AdministratorsPage({ refresh }: { refresh: number }) {
                   onChange={(e) =>
                     setForm((f) => ({
                       ...f,
+                      role: "CUSTOM",
                       permissions: togglePermission(
                         f.permissions,
                         p as Permission,

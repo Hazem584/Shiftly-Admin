@@ -57,7 +57,7 @@ export function LoginPage() {
           )}
           <button className="primary wide" disabled={busy}>
             {t(busy ? "signingIn" : "signIn")}
-            <ArrowUpLeft size={18} />
+            <ArrowUpLeft className="directional" size={18} />
           </button>
           <p className="login-note">
             <ShieldCheck size={15} />

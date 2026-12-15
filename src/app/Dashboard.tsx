@@ -21,7 +21,6 @@ import {
   RequestsPage,
   SessionsPage,
   ReleasesPage,
-  AppIconsPage,
   AdministratorsPage,
   AlertsPage,
   SupportPage,
@@ -163,7 +162,6 @@ export function Dashboard({ session }: { session: Session }) {
                         }}
                       />
                     )}
-                    {page === "appIcons" && <AppIconsPage refresh={refresh} />}
                   </Suspense>
                 </PageLoadBoundary>
               )}

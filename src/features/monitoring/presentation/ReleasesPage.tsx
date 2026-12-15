@@ -100,7 +100,7 @@ function ReleaseForm({
             dir="ltr"
             required
             maxLength={1000}
-            pattern={String.raw`https://appdistribution\.firebase\.google\.com/testerapps/[A-Za-z0-9:._\-]+/releases/[A-Za-z0-9_\-]+/?`}
+            pattern={String.raw`https://.+`}
             value={draft.url}
             onChange={(e) => change({ url: e.target.value })}
           />

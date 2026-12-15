@@ -48,12 +48,6 @@ export const ReleasesPage = lazy(() =>
   })),
 );
 
-export const AppIconsPage = lazy(() =>
-  import("../features/app-icons/presentation/AppIconsPage").then((module) => ({
-    default: module.AppIconsPage,
-  })),
-);
-
 export const AdministratorsPage = lazy(() =>
   import("../features/administrators/presentation/AdministratorsPage").then(
     (m) => ({ default: m.AdministratorsPage }),

@@ -45,9 +45,7 @@ export function ErrorLogsPanel({
                 <dl>
                   <dt>{t("user")}</dt>
                   <dd>
-                    {row.userFullName || row.userEmail
-                      ? `${row.userFullName ?? ""} (${row.userEmail ?? ""})`
-                      : row.userId}
+                    {[row.userFullName, row.userEmail].filter(Boolean).join(" · ") || row.userId}
                   </dd>
                   <dt>{t("endpoint")}</dt>
                   <dd dir="ltr">

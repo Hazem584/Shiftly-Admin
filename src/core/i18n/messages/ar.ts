@@ -173,6 +173,7 @@ export const ar: Record<MessageKey, string> = {
   signOut: "تسجيل الخروج",
   dashboard: "لوحة التحكم",
   connected: "متصل بالمنصة",
+  offline: "غير متصل",
   refresh: "تحديث البيانات",
   overviewTitle: "الصورة الكاملة، في مكان واحد",
   overviewSubtitle: "تابع النشاط، وتحكّم في الوصول، وحافظ على سير العمل.",

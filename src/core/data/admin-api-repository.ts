@@ -1,6 +1,5 @@
 import type { AdminRepository } from "../domain/admin-repository";
 import { request } from "./http-client";
-import type { AppIconCatalog } from "../../features/app-icons/domain/models";
 function queryPath(path: string, query: object): string {
   const params = Object.entries(query)
     .filter(([, value]) => value !== undefined && value !== "")
@@ -50,28 +49,6 @@ export const adminRepository: AdminRepository = {
     request(`support/${id}`, { method: "PATCH", body: JSON.stringify(value) }),
   supportImage: (id, signal) =>
     request(`support/${id}/image`, { signal }, "blob"),
-  appIcons: async (signal) => {
-    const catalog = await request<AppIconCatalog>("app-icons", { signal });
-    const base = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
-    return {
-      ...catalog,
-      icons: catalog.icons.map((icon) => ({
-        ...icon,
-        previewUrl: `${base}${icon.imagePath}`,
-      })),
-    };
-  },
-  uploadAppIcon: (name, image) => {
-    const data = new FormData();
-    data.append("name", name);
-    data.append("icon", image, "icon.png");
-    return request("app-icons", { method: "POST", body: data });
-  },
-  selectAppIcon: (key, revision) =>
-    request("app-icons/selection", {
-      method: "PUT",
-      body: JSON.stringify({ key, revision }),
-    }),
   requests: (query, signal) =>
     request(queryPath("monitoring/requests", query), { signal }),
   sessions: (query, signal) =>

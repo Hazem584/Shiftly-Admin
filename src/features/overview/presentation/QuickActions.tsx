@@ -58,7 +58,7 @@ export function QuickActions({
                 <strong>{t(action.title)}</strong>
                 <small>{t(action.description)}</small>
               </span>
-              <ArrowUpLeft size={19} />
+              <ArrowUpLeft className="directional" size={19} />
             </button>
           ))}
       </div>
