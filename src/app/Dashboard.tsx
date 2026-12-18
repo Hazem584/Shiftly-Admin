@@ -1,4 +1,6 @@
+import { ApiError } from "../core/data/http-client";
 import { AdminAccessProvider } from "../core/auth/admin-access";
+import { readDashboardUrl, writeDashboardUrl } from "./dashboard-url";
 import { AlertsProvider } from "../features/alerts/presentation/AlertsProvider";
 import { navigation } from "./navigation";
 import { Suspense, useCallback, useEffect, useState } from "react";
@@ -29,7 +31,8 @@ import { PageLoadBoundary } from "./PageLoadBoundary";
 export function Dashboard({ session }: { session: Session }) {
   const repository = useAdminRepository();
   const { t } = useLocale();
-  const [requestedPage, setPage] = useState<PageId>("overview");
+  const initialRoute = readDashboardUrl();
+  const [requestedPage, setPage] = useState<PageId>(initialRoute.page);
   const [mobile, setMobile] = useState(false);
   const [refresh, setRefresh] = useState(0);
   const authorization = useResource(
@@ -37,7 +40,11 @@ export function Dashboard({ session }: { session: Session }) {
     true,
     refresh,
   );
-  const authorized = authorization.data != null && !authorization.error;
+  const authError = authorization.error;
+  const authDenied =
+    authError instanceof ApiError &&
+    (authError.status === 401 || authError.status === 403);
+  const authorized = authorization.data != null && !authDenied;
   const access = authorized ? authorization.data : null;
   const allowed = navigation.filter((item) =>
     access?.permissions?.includes(item.permission),
@@ -45,12 +52,27 @@ export function Dashboard({ session }: { session: Session }) {
   const page = allowed.some((item) => item.id === requestedPage)
     ? requestedPage
     : (allowed[0]?.id ?? "overview");
-  const [alertId, setAlertId] = useState<string>();
-  const [monitorUserId, setMonitorUserId] = useState("");
+  const [alertId, setAlertId] = useState<string | undefined>(initialRoute.alertId);
+  const [monitorUserId, setMonitorUserId] = useState(initialRoute.userId);
   const openAlerts = useCallback((id?: string) => {
     setAlertId(id);
     setPage("alerts");
   }, []);
+
+  useEffect(() => {
+    const sync = () => {
+      const next = readDashboardUrl();
+      setPage(next.page);
+      setAlertId(next.alertId);
+      setMonitorUserId(next.userId);
+    };
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+
+  useEffect(() => {
+    writeDashboardUrl({ page, alertId, userId: monitorUserId });
+  }, [page, alertId, monitorUserId]);
 
   useEffect(() => {
     const timer = setInterval(
@@ -61,6 +83,7 @@ export function Dashboard({ session }: { session: Session }) {
   }, []);
   function navigate(next: PageId) {
     if (next !== "sessions") setMonitorUserId("");
+    if (next !== "alerts") setAlertId(undefined);
     setPage(next);
     setMobile(false);
   }
@@ -155,6 +178,7 @@ export function Dashboard({ session }: { session: Session }) {
                     {page === "alerts" && (
                       <AlertsPage
                         selectedId={alertId}
+                        onClearSelected={() => setAlertId(undefined)}
                         onUser={(id) => {
                           setMonitorUserId(id);
                           setPage("sessions");

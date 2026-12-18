@@ -8,38 +8,34 @@ export interface ErrorLike {
 
 export function explainError(err: ErrorLike, locale: string): string {
   const isAr = locale === "ar";
-  const text = `${err.status ?? ""} ${err.message ?? ""}`.toUpperCase();
-  if (text.includes("401") || text.includes("UNAUTHORIZED")) {
+  const status = err.status ?? 0;
+  const msg = (err.message ?? "").toUpperCase();
+  if (status === 401 || /\bUNAUTHORIZED\b/.test(msg)) {
     return isAr
       ? "انتهت جلسة الدخول أو التوكن غير صالح — يحتاج المستخدم لتسجيل الدخول أو تحديث الجلسة."
       : "Sign-in session expired or token is invalid (401 Unauthorized).";
   }
-  if (text.includes("403") || text.includes("FORBIDDEN")) {
+  if (status === 403 || /\bFORBIDDEN\b/.test(msg)) {
     return isAr
       ? "المستخدم لا يملك صلاحية تنفيذ هذا الطلب (403 Forbidden)."
       : "User does not have permission for this action (403 Forbidden).";
   }
-  if (text.includes("404") || text.includes("NOT_FOUND")) {
+  if (status === 404 || /\bNOT_FOUND\b/.test(msg)) {
     return isAr
       ? "العنصر أو المسار المطلوب غير موجود (404 Not Found)."
       : "Requested resource or endpoint was not found (404).";
   }
-  if (text.includes("429") || text.includes("TOO_MANY")) {
+  if (status === 429 || /\bTOO_MANY\b/.test(msg)) {
     return isAr
       ? "تم تجاوز الحد المسموح للطلبات مؤقتاً (429 Rate limit)."
       : "Rate limit reached for this user or endpoint (429).";
   }
-  if (
-    text.includes("500") ||
-    text.includes("INTERNAL_SERVER_ERROR") ||
-    text.includes("502") ||
-    text.includes("503")
-  ) {
+  if (status >= 500 || /\bINTERNAL_SERVER_ERROR\b/.test(msg)) {
     return isAr
       ? "خطأ داخلي غير متوقع في الخادم أثناء تنفيذ هذا الطلب (500)."
       : "Unexpected server error while processing this endpoint (500).";
   }
-  if (text.includes("TIMEOUT") || text.includes("CONNECTION")) {
+  if (/\b(TIMEOUT|ECONNREFUSED|NETWORK_ERROR)\b/.test(msg)) {
     return isAr
       ? "انقطع الاتصال بالخادم أو انتهى وقت انتظار الطلب."
       : "Network connection failed or request timed out.";

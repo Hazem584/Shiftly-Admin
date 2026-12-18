@@ -77,7 +77,6 @@ export const en = {
   "permission_settings.read": "View platform settings",
   "permission_settings.write": "Change platform settings",
   "permission_releases.write": "Manage release notices",
-  "permission_icons.write": "Manage app icons",
   "permission_audit.read": "View audit history",
   "permission_support.read": "View support reports",
   "permission_support.reply": "Reply to reports",
@@ -86,29 +85,6 @@ export const en = {
   "permission_alerts.manage": "Acknowledge alerts and change thresholds",
   "permission_admins.manage": "Manage administrator access",
 
-  appIcons: "App icons",
-  iconsLimit: "The library supports up to 12 alternate icons.",
-  iconsExplanation:
-    "Upload alternate launcher icons and choose the active icon for all users.",
-  iconsBuildNote:
-    "New images must be included in a new mobile build first. Switching between icons already included in a user's installed build needs no new update. Uploading does not change the current selection.",
-  iconsUpload: "Upload icon",
-  iconsUploaded:
-    "Icon uploaded. Build and install a new app version containing this image before it can appear on phones. You can then switch to it from this page.",
-  iconsName: "Icon name",
-  iconsImage: "Icon image",
-  iconsImageHelp:
-    "PNG, JPEG or WebP up to 4 MiB, 128–4096 pixels per side. Preview is cropped to a square and exported at 512 × 512 with a white background.",
-  iconsInvalid: "Choose a supported image within the size limits.",
-  iconsPreview: "Prepared icon preview",
-  iconsChoose: "Choose launcher icon",
-  iconsDefault: "Original app icon",
-  iconsActive: "Selected on server",
-  iconsApply: "Apply selection to users",
-  iconsSaved:
-    "Selection saved. Compatible installed builds apply it when the app opens or resumes.",
-  iconsActivationNote:
-    "An installed build keeps its current icon if it does not contain the selected image. Android launchers may refresh after the app moves to the background; iOS may display a system notice. This does not change store-listing artwork.",
   requests: "API requests",
   sessions: "User sessions",
   releases: "App updates",
@@ -214,9 +190,6 @@ export const en = {
     "Publish an announcement or explain what is happening during maintenance and updates.",
   noAnnouncement: "No announcement is currently published.",
   editMessage: "Edit application message",
-  latestUsers: "Latest users",
-  latestUsersDetail: "The most recent accounts on your platform",
-  viewAll: "View all",
   loading: "Loading…",
 
   restoring: "Restoring session…",
@@ -298,13 +271,6 @@ export const en = {
   allowRegistration: "Allow new accounts",
   allowRegistrationDescription:
     "Allow new users to create a profile on the platform",
-  preview: "User experience preview",
-  welcome: "Welcome to Shiftly",
-  tryAgain: "Try again",
-  unavailable:
-    "The service is temporarily unavailable. Please try again shortly.",
-  previewNote:
-    "Approximate preview. The application checks every 30 seconds and on resume.",
   adminAlwaysAvailable:
     "Administration stays available in every mode so you can restore service whenever needed.",
   save: "Save changes",

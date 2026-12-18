@@ -4,7 +4,6 @@ import {
   useContext,
   useEffect,
   useRef,
-  useState,
   type ReactNode,
 } from "react";
 import { useAdminRepository } from "../../../app/ServicesProvider";
@@ -12,13 +11,21 @@ import { usePermissions } from "../../../core/auth/admin-access";
 import { useLocale } from "../../../core/i18n/LocaleProvider";
 import type { MessageKey } from "../../../core/i18n/messages";
 import { useResource } from "../../../shared/hooks/useResource";
-import { ADMIN_AUTO_REFRESH_MS } from "../../../shared/constants/refresh";
 import type { AlertFeed } from "../domain/models";
 interface AlertsContextValue {
   data: AlertFeed | null;
   error: unknown;
   refresh: () => void;
   open: (id?: string) => void;
+}
+const SEEN_KEY = "shiftly_admin_seen_alerts";
+function readSeen(): Set<string> {
+  try {
+    const raw = sessionStorage.getItem(SEEN_KEY);
+    return raw ? new Set(JSON.parse(raw) as string[]) : new Set();
+  } catch {
+    return new Set();
+  }
 }
 const Context = createContext<AlertsContextValue>({
   data: null,
@@ -38,22 +45,17 @@ export function AlertsProvider({
   const repo = useAdminRepository();
   const { can } = usePermissions();
   const { t } = useLocale();
-  const [tick, setTick] = useState(0);
   const resource = useResource(
     useCallback((s) => repo.alerts(s), [repo]),
     can("alerts.read"),
-    tick + refresh,
+    refresh,
   );
-  const seen = useRef(new Set<string>());
+  const seen = useRef(readSeen());
   const loaded = useRef(false);
-  useEffect(() => {
-    if (!can("alerts.read")) return;
-    const timer = setInterval(
-      () => setTick((n) => n + 1),
-      ADMIN_AUTO_REFRESH_MS,
-    );
-    return () => clearInterval(timer);
-  }, [can("alerts.read")]);
+  const tRef = useRef(t);
+  const onOpenRef = useRef(onOpen);
+  tRef.current = t;
+  onOpenRef.current = onOpen;
   useEffect(() => {
     if (!resource.data) return;
     for (const alert of resource.data.items) {
@@ -67,12 +69,12 @@ export function AlertsProvider({
       ) {
         try {
           const notice = new Notification(
-            t(("alertKind_" + alert.kind) as MessageKey),
-            { body: t("alertsNotificationBody"), tag: key },
+            tRef.current(("alertKind_" + alert.kind) as MessageKey),
+            { body: tRef.current("alertsNotificationBody"), tag: key },
           );
           notice.onclick = () => {
             window.focus();
-            onOpen(alert.id);
+            onOpenRef.current(alert.id);
             notice.close();
           };
         } catch {
@@ -81,16 +83,14 @@ export function AlertsProvider({
       }
       seen.current.add(key);
     }
+    try {
+      sessionStorage.setItem(SEEN_KEY, JSON.stringify([...seen.current]));
+    } catch { /* ignore storage errors */ }
     loaded.current = true;
-  }, [resource.data, t, onOpen]);
+  }, [resource.data]);
   return (
     <Context.Provider
-      value={{
-        data: resource.data,
-        error: resource.error,
-        refresh: resource.refresh,
-        open: onOpen,
-      }}
+      value={{ data: resource.data, error: resource.error, refresh: resource.refresh, open: onOpen }}
     >
       {children}
     </Context.Provider>

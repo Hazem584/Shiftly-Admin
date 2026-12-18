@@ -38,7 +38,10 @@ export async function request<T>(
     const body = await deadline
       .run(() => response.json())
       .catch((error) => {
-        if (error instanceof SyntaxError && !deadline.signal.aborted) return {};
+        if (error instanceof SyntaxError && !deadline.signal.aborted) {
+          if (response.ok) throw new ApiError("BAD_RESPONSE", response.status);
+          return {};
+        }
         throw error;
       });
     if (!response.ok)

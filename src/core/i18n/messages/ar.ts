@@ -77,7 +77,6 @@ export const ar: Record<MessageKey, string> = {
   "permission_settings.read": "عرض إعدادات المنصة",
   "permission_settings.write": "تغيير إعدادات المنصة",
   "permission_releases.write": "إدارة تنبيهات التحديث",
-  "permission_icons.write": "إدارة أيقونات التطبيق",
   "permission_audit.read": "عرض سجل التعديلات",
   "permission_support.read": "عرض البلاغات",
   "permission_support.reply": "الرد على البلاغات",
@@ -86,29 +85,6 @@ export const ar: Record<MessageKey, string> = {
   "permission_alerts.manage": "إقرار التنبيهات وتعديل حدودها",
   "permission_admins.manage": "إدارة صلاحيات الأدمين",
 
-  appIcons: "أيقونات التطبيق",
-  iconsLimit: "مكتبة الأيقونات بتدعم ١٢ أيقونة بديلة بحد أقصى.",
-  iconsExplanation:
-    "ارفع أيقونات بديلة لشاشة الموبايل واختار الأيقونة النشطة لكل المستخدمين.",
-  iconsBuildNote:
-    "الصورة الجديدة لازم تدخل في نسخة موبايل جديدة أولًا. بعد ما المستخدم يثبت نسخة فيها الاختيارات، تقدر تبدّل بينها من هنا من غير تحديث جديد. الرفع لوحده مش بيغيّر الاختيار النشط.",
-  iconsUpload: "ارفع أيقونة",
-  iconsUploaded:
-    "تم رفع الأيقونة. لازم تبني وتثبّت نسخة جديدة من التطبيق تحتوي الصورة دي أولًا، وبعدها تقدر تبدّل ليها من الصفحة دي.",
-  iconsName: "اسم الأيقونة",
-  iconsImage: "صورة الأيقونة",
-  iconsImageHelp:
-    "PNG أو JPEG أو WebP بحد أقصى ٤ ميجابايت، ومن ١٢٨ إلى ٤٠٩٦ بكسل لكل ضلع. المعاينة بتتقص مربع وتتحفظ ٥١٢ × ٥١٢ بخلفية بيضاء.",
-  iconsInvalid: "اختار صورة مدعومة داخل حدود الحجم والمقاسات.",
-  iconsPreview: "معاينة الأيقونة الجاهزة",
-  iconsChoose: "اختار أيقونة التطبيق",
-  iconsDefault: "أيقونة التطبيق الأصلية",
-  iconsActive: "الاختيار المحفوظ على السيرفر",
-  iconsApply: "طبّق الاختيار للمستخدمين",
-  iconsSaved:
-    "تم حفظ الاختيار. النسخ التي تحتوي الأيقونة هتطبقه عند فتح التطبيق أو الرجوع له.",
-  iconsActivationNote:
-    "النسخة المثبتة بتحتفظ بأيقونتها الحالية لو الصورة المختارة مش موجودة فيها. لانشر Android ممكن يتحدث بعد خروج التطبيق للخلفية، وiOS ممكن يعرض تنبيه من النظام. ده مش بيغيّر صور صفحة المتجر.",
   requests: "طلبات الـAPI",
   sessions: "جلسات المستخدمين",
   releases: "تحديثات التطبيق",
@@ -213,9 +189,6 @@ export const ar: Record<MessageKey, string> = {
     "انشر إعلانًا أو وضّح للمستخدمين ما يحدث أثناء الصيانة والتحديث.",
   noAnnouncement: "لا توجد إعلانات منشورة حاليًا.",
   editMessage: "تعديل رسالة التطبيق",
-  latestUsers: "أحدث المستخدمين",
-  latestUsersDetail: "آخر الحسابات المسجّلة على المنصة",
-  viewAll: "عرض الجميع",
   loading: "جارٍ التحميل…",
 
   restoring: "جارٍ استعادة الجلسة…",
@@ -294,12 +267,6 @@ export const ar: Record<MessageKey, string> = {
   announcementPlaceholder: "اترك الحقل فارغًا لإخفاء الإعلان",
   allowRegistration: "السماح بحسابات جديدة",
   allowRegistrationDescription: "السماح للمستخدمين الجدد بإنشاء ملف على المنصة",
-  preview: "معاينة تجربة المستخدم",
-  welcome: "أهلًا بك في شيفتلي",
-  tryAgain: "إعادة المحاولة",
-  unavailable: "الخدمة غير متاحة مؤقتًا. حاول مجددًا بعد قليل.",
-  previewNote:
-    "معاينة تقريبية · يراجع التطبيق الحالة كل ٣٠ ثانية وعند العودة إليه.",
   adminAlwaysAvailable:
     "لوحة الإدارة تظل متاحة في جميع الحالات، لتتمكن من إعادة تشغيل المنصة في أي وقت.",
   save: "حفظ التغييرات",

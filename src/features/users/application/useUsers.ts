@@ -1,20 +1,15 @@
 import { useCallback, useState } from "react";
 import { useAdminRepository } from "../../../app/ServicesProvider";
 import { useResource } from "../../../shared/hooks/useResource";
-export function useUsers(refresh: number, compact: boolean) {
+export function useUsers(refresh: number) {
   const repo = useAdminRepository();
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("all");
   const state = useResource(
     useCallback(
-      (signal) => {
-        return repo.users(
-          { page, pageSize: compact ? 5 : 20, search, status },
-          signal,
-        );
-      },
-      [repo, page, search, status, compact],
+      (signal) => repo.users({ page, pageSize: 20, search, status }, signal),
+      [repo, page, search, status],
     ),
     true,
     refresh,

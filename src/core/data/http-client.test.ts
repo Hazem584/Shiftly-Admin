@@ -116,4 +116,17 @@ describe("admin request cancellation and deadline", () => {
     });
     expect(vi.getTimerCount()).toBe(0);
   });
+  it("throws BAD_RESPONSE when a 2xx response body is invalid JSON", async () => {
+    fetch.mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      json: async () => {
+        throw new SyntaxError("Unexpected token <");
+      },
+    });
+    await expect(request("users")).rejects.toMatchObject({
+      code: "BAD_RESPONSE",
+      status: 200,
+    });
+  });
 });

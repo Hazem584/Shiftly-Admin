@@ -4,19 +4,16 @@ import { useLocale } from "../../../core/i18n/LocaleProvider";
 import type { User } from "../domain/models";
 export function UsersTable({
   users,
-  compact,
   onAccess,
   onDelete,
 }: {
   users: User[];
-  compact: boolean;
   onAccess: (user: User) => void;
   onDelete: (user: User) => void;
 }) {
   const { t, date, number } = useLocale();
   const { can } = usePermissions();
-  const hasActions =
-    !compact && (can("users.manage") || can("accounts.delete"));
+  const hasActions = can("users.manage") || can("accounts.delete");
   return (
     <div className="table-scroll">
       <table>

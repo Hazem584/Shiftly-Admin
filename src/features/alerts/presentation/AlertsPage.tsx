@@ -9,9 +9,11 @@ import { AlertDetails } from "./AlertDetails";
 import { AlertPolicyForm } from "./AlertPolicyForm";
 export function AlertsPage({
   selectedId,
+  onClearSelected,
   onUser,
 }: {
   selectedId?: string;
+  onClearSelected?: () => void;
   onUser?: (id: string) => void;
 }) {
   const repo = useAdminRepository();
@@ -20,14 +22,14 @@ export function AlertsPage({
   const feed = useAlerts();
   const [selected, setSelected] = useState(selectedId);
   const [error, setError] = useState<unknown>(null);
-  const [busy, setBusy] = useState(false);
+  const [busyId, setBusyId] = useState<string | null>(null);
   const [permission, setPermission] = useState(
     typeof Notification === "undefined" ? "denied" : Notification.permission,
   );
   useEffect(() => setSelected(selectedId), [selectedId]);
   async function acknowledge(id: string) {
-    if (busy) return;
-    setBusy(true);
+    if (busyId) return;
+    setBusyId(id);
     setError(null);
     try {
       await repo.acknowledgeAlert(id);
@@ -35,7 +37,7 @@ export function AlertsPage({
     } catch (e) {
       setError(e);
     } finally {
-      setBusy(false);
+      setBusyId(null);
     }
   }
   const target = feed.data?.items.find((a) => a.id === selected);
@@ -84,7 +86,7 @@ export function AlertsPage({
                 </div>
                 {can("alerts.manage") && a.status === "OPEN" && (
                   <button
-                    disabled={busy}
+                    disabled={busyId === a.id}
                     className="secondary"
                     onClick={() => void acknowledge(a.id)}
                   >
@@ -106,7 +108,10 @@ export function AlertsPage({
       {target && (
         <AlertDetails
           alert={target}
-          onClose={() => setSelected(undefined)}
+          onClose={() => {
+            setSelected(undefined);
+            onClearSelected?.();
+          }}
           onUser={can("monitoring.read") ? onUser : undefined}
         />
       )}
