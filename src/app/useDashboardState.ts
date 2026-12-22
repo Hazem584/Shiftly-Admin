@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { signOutAdmin } from "../core/auth/sign-out";
 import { ApiError } from "../core/data/http-client";
 import { useResource } from "../shared/hooks/useResource";
 import { ADMIN_AUTO_REFRESH_MS } from "../shared/constants/refresh";
@@ -14,6 +15,7 @@ export function useDashboardState() {
   const [refresh, setRefresh] = useState(0);
   const [alertId, setAlertId] = useState(initialRoute.alertId);
   const [monitorUserId, setMonitorUserId] = useState(initialRoute.userId);
+  const signedOutRef = useRef(false);
   const authorization = useResource(
     useCallback((signal) => repository.authorize(signal), [repository]),
     true,
@@ -38,6 +40,13 @@ export function useDashboardState() {
   }, []);
 
   useEffect(() => {
+    if (authError instanceof ApiError && authError.status === 401 && !signedOutRef.current) {
+      signedOutRef.current = true;
+      void signOutAdmin();
+    }
+  }, [authError]);
+
+  useEffect(() => {
     const sync = () => {
       const next = readDashboardUrl();
       setPage(next.page);
@@ -54,12 +63,10 @@ export function useDashboardState() {
   }, [authorized, page, alertId, monitorUserId]);
 
   useEffect(() => {
-    const timer = setInterval(
-      () => setRefresh((n) => n + 1),
-      ADMIN_AUTO_REFRESH_MS,
-    );
+    if (authDenied) return;
+    const timer = setInterval(() => setRefresh((n) => n + 1), ADMIN_AUTO_REFRESH_MS);
     return () => clearInterval(timer);
-  }, []);
+  }, [authDenied]);
 
   function navigate(next: PageId) {
     if (next !== "sessions") setMonitorUserId("");

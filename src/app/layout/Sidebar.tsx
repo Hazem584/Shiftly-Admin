@@ -1,7 +1,7 @@
 import { usePermissions } from "../../core/auth/admin-access";
 import { ChevronLeft, LogOut, ShieldCheck } from "lucide-react";
 import { useLocale } from "../../core/i18n/LocaleProvider";
-import { supabase } from "../../core/auth/supabase-client";
+import { signOutAdmin } from "../../core/auth/sign-out";
 import { Brand } from "../../shared/ui/Brand";
 import { navigation, type PageId } from "../navigation";
 export function Sidebar({
@@ -62,7 +62,7 @@ export function Sidebar({
         </div>
         <button
           className="logout"
-          onClick={() => void supabase!.auth.signOut()}
+          onClick={() => void signOutAdmin()}
         >
           <LogOut size={17} />
           {t("signOut")}

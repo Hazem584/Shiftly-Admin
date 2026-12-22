@@ -25,10 +25,7 @@ export function SettingsPage({ onSaved }: { onSaved: () => void }) {
   return (
     <form onSubmit={submit}>
       {!can("settings.write") && <p>{t("readOnlyAccess")}</p>}
-      <fieldset
-        className="permission-fieldset"
-        disabled={!can("settings.write")}
-      >
+      <fieldset className="permission-fieldset" disabled={!can("settings.write") || state.busy}>
         <div className="settings-stack">
           <ServiceSettingsForm settings={settings} onChange={state.change} />
           <AnnouncementSettings settings={settings} onChange={state.change} />
@@ -46,12 +43,7 @@ export function SettingsPage({ onSaved }: { onSaved: () => void }) {
         )}
         <div className="save-bar">
           <span>{t("affectsEveryone")}</span>
-          <button
-            type="button"
-            className="secondary"
-            disabled={state.busy}
-            onClick={() => state.refresh()}
-          >
+          <button type="button" className="secondary" disabled={state.busy} onClick={() => state.refresh()}>
             <RefreshCw size={16} />
             {t("refresh")}
           </button>
@@ -61,7 +53,7 @@ export function SettingsPage({ onSaved }: { onSaved: () => void }) {
           </button>
         </div>
         {confirm && (
-          <Modal title={t("confirmMode")} onClose={() => setConfirm(false)}>
+          <Modal title={t("confirmMode")} busy={state.busy} onClose={() => setConfirm(false)}>
             <p>{t("nextMode", { mode: t(modeKeys[settings.mode].label) })}</p>
             <p className="muted">
               {t(
@@ -73,9 +65,8 @@ export function SettingsPage({ onSaved }: { onSaved: () => void }) {
             <div className="form-actions">
               <button
                 type="button"
-                className={
-                  settings.mode === "OPERATIONAL" ? "primary" : "danger"
-                }
+                disabled={state.busy}
+                className={settings.mode === "OPERATIONAL" ? "primary" : "danger"}
                 onClick={() => {
                   setConfirm(false);
                   void state.save();

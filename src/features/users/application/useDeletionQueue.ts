@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { useAdminRepository } from "../../../app/ServicesProvider";
 import { useResource } from "../../../shared/hooks/useResource";
 export function useDeletionQueue(refresh: number) {
@@ -8,10 +8,13 @@ export function useDeletionQueue(refresh: number) {
     true,
     refresh,
   );
-  const [busy, setBusy] = useState<string | null>(null);
+  const [busyIds, setBusyIds] = useState<Set<string>>(() => new Set());
+  const pending = useRef<Set<string>>(new Set());
   const [error, setError] = useState<unknown>(null);
   async function retry(id: string) {
-    setBusy(id);
+    if (pending.current.has(id)) return;
+    pending.current.add(id);
+    setBusyIds((prev) => new Set(prev).add(id));
     setError(null);
     try {
       await repo.retryDeletion(id);
@@ -19,8 +22,13 @@ export function useDeletionQueue(refresh: number) {
     } catch (e) {
       setError(e);
     } finally {
-      setBusy(null);
+      pending.current.delete(id);
+      setBusyIds((prev) => {
+        const next = new Set(prev);
+        next.delete(id);
+        return next;
+      });
     }
   }
-  return { ...state, error: state.error || error, busy, retry };
+  return { ...state, error: state.error || error, busy: busyIds, retry };
 }

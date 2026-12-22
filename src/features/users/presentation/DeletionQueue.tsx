@@ -59,13 +59,13 @@ export function DeletionQueue({ refresh }: { refresh: number }) {
                 <td>
                   {job.state !== "COMPLETED" && (
                     <button
-                      disabled={busy === job.profileId}
+                      disabled={busy.has(job.profileId)}
                       className="secondary"
                       onClick={() => void retry(job.profileId)}
                     >
                       <RefreshCw size={14} />
                       {t(
-                        busy === job.profileId ? "processing" : "retryCleanup",
+                        busy.has(job.profileId) ? "processing" : "retryCleanup",
                       )}
                     </button>
                   )}

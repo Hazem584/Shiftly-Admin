@@ -1,3 +1,8 @@
-export { en } from "./messages/en";
-export { ar } from "./messages/ar";
-export type { MessageKey } from "./messages/en";
+import { ar as baseAr } from "./messages/ar";
+import { en as baseEn } from "./messages/en";
+import { mfaAr } from "./messages/mfa-ar";
+import { mfaEn } from "./messages/mfa-en";
+
+export const en = { ...baseEn, ...mfaEn } as const;
+export const ar = { ...baseAr, ...mfaAr } as const;
+export type MessageKey = keyof typeof en;

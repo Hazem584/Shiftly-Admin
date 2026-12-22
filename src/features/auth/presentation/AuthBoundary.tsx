@@ -2,12 +2,15 @@ import { ShieldCheck } from "lucide-react";
 import { configured } from "../../../core/auth/supabase-client";
 import { useLocale } from "../../../core/i18n/LocaleProvider";
 import { LanguageSwitch } from "../../../core/i18n/LanguageSwitch";
+import { useMfaGate } from "../application/useMfaGate";
 import { useSession } from "../application/useSession";
 import { LoginPage } from "./LoginPage";
+import { MfaChallengePage } from "./MfaChallengePage";
 import { Dashboard } from "../../../app/Dashboard";
 export function AuthBoundary() {
   const { t } = useLocale();
   const { session, loading } = useSession();
+  const mfa = useMfaGate(session);
   if (!configured)
     return (
       <div className="setup">
@@ -26,9 +29,20 @@ export function AuthBoundary() {
       </div>
     );
   if (loading) return <div className="setup">{t("restoring")}</div>;
-  return session ? (
-    <Dashboard key={session.user.id} session={session} />
-  ) : (
-    <LoginPage />
-  );
+  if (!session) return <LoginPage />;
+  if (mfa.status === "checking" || mfa.status === "idle") {
+    return <div className="setup">{t("mfaChecking")}</div>;
+  }
+  if (mfa.status === "challenge" || mfa.status === "error") {
+    return (
+      <MfaChallengePage
+        status={mfa.status}
+        error={mfa.error}
+        busy={mfa.busy}
+        onVerify={mfa.verify}
+        onRetry={mfa.retry}
+      />
+    );
+  }
+  return <Dashboard key={session.user.id} session={session} />;
 }

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useAdminRepository } from "../../../app/ServicesProvider";
 import type { User } from "../domain/models";
 export function useAccountAccess(user: User, onSaved: () => void) {
@@ -6,7 +6,10 @@ export function useAccountAccess(user: User, onSaved: () => void) {
   const [reason, setReason] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<unknown>(null);
+  const pending = useRef(false);
   async function save() {
+    if (pending.current) return;
+    pending.current = true;
     setBusy(true);
     setError(null);
     try {
@@ -15,6 +18,7 @@ export function useAccountAccess(user: User, onSaved: () => void) {
     } catch (e) {
       setError(e);
     } finally {
+      pending.current = false;
       setBusy(false);
     }
   }

@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { useAdminRepository } from "../../../app/ServicesProvider";
 import { useResource } from "../../../shared/hooks/useResource";
 import type { Settings } from "../domain/models";
@@ -11,13 +11,15 @@ export function usePlatformSettings(onSaved: () => void) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<unknown>(null);
   const [success, setSuccess] = useState(false);
+  const pending = useRef(false);
   const settings = draft ?? source.data;
   function change<K extends keyof Settings>(field: K, value: Settings[K]) {
     if (settings) setDraft({ ...settings, [field]: value });
     setSuccess(false);
   }
   async function save() {
-    if (!settings) return;
+    if (pending.current || !settings) return;
+    pending.current = true;
     setBusy(true);
     setError(null);
     try {
@@ -29,6 +31,7 @@ export function usePlatformSettings(onSaved: () => void) {
     } catch (e) {
       setError(e);
     } finally {
+      pending.current = false;
       setBusy(false);
     }
   }

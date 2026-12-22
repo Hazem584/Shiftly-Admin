@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useAdminRepository } from "../../../app/ServicesProvider";
 import { usePermissions } from "../../../core/auth/admin-access";
 import { useLocale } from "../../../core/i18n/LocaleProvider";
@@ -29,6 +29,7 @@ export function ReleaseForm({
   );
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<unknown>(null);
+  const pending = useRef(false);
   function change(update: Partial<AppRelease>) {
     setDraft((v) => ({ ...v, testerVerified: false, ...update }));
   }
@@ -37,7 +38,8 @@ export function ReleaseForm({
       className="panel monitor-controls release-form"
       onSubmit={async (e) => {
         e.preventDefault();
-        if (!can("releases.write")) return;
+        if (pending.current || !can("releases.write")) return;
+        pending.current = true;
         setBusy(true);
         setError(null);
         try {
@@ -47,6 +49,7 @@ export function ReleaseForm({
         } catch (err) {
           setError(err);
         } finally {
+          pending.current = false;
           setBusy(false);
         }
       }}

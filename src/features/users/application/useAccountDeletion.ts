@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { useAdminRepository } from "../../../app/ServicesProvider";
 import { useResource } from "../../../shared/hooks/useResource";
 import type { DeletionResult } from "../domain/models";
@@ -16,13 +16,16 @@ export function useAccountDeletion(
   const [confirmation, setConfirmation] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<unknown>(null);
+  const pending = useRef(false);
   async function remove() {
     if (
+      pending.current ||
       !preview.data ||
       confirmation !== preview.data.confirmation ||
       !preview.data.canDelete
     )
       return;
+    pending.current = true;
     setBusy(true);
     setError(null);
     try {
@@ -36,6 +39,7 @@ export function useAccountDeletion(
     } catch (e) {
       setError(e);
     } finally {
+      pending.current = false;
       setBusy(false);
     }
   }
