@@ -2,13 +2,8 @@
   display: grid;
   gap: 20px;
 }
-.monitor-controls,
-.monitor-title {
+.monitor-controls {
   padding: 22px;
-}
-.monitor-title {
-  margin: 0;
-  font-size: 1.05rem;
 }
 .monitor-toolbar {
   display: flex;
@@ -25,42 +20,12 @@
 .monitor-toolbar input {
   min-width: min(320px, 70vw);
 }
-.monitor-id {
-  display: block;
-  font-size: 0.72rem;
-  color: var(--muted);
-  overflow-wrap: anywhere;
-}
 .monitor-error {
   color: #be3649;
 }
 .monitor-online {
   color: #168465;
   font-weight: 700;
-}
-.traffic-chart {
-  display: grid;
-  gap: 10px;
-  max-height: 420px;
-  overflow: auto;
-}
-.traffic-row {
-  display: grid;
-  grid-template-columns: 100px 1fr 160px;
-  gap: 12px;
-  align-items: center;
-  font-size: 0.8rem;
-}
-.traffic-track {
-  background: #edf0fa;
-  height: 15px;
-  border-radius: 5px;
-  overflow: hidden;
-}
-.traffic-bar {
-  height: 100%;
-  background: #7763e8;
-  border-radius: 5px;
 }
 .release-grid {
   display: grid;
@@ -110,11 +75,5 @@
 @media (max-width: 850px) {
   .release-grid {
     grid-template-columns: 1fr;
-  }
-  .traffic-row {
-    grid-template-columns: 90px 1fr;
-  }
-  .traffic-row span {
-    grid-column: 1 / -1;
   }
 }

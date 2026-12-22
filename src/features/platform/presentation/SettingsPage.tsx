@@ -50,7 +50,7 @@ export function SettingsPage({ onSaved }: { onSaved: () => void }) {
             type="button"
             className="secondary"
             disabled={state.busy}
-            onClick={() => window.location.reload()}
+            onClick={() => state.refresh()}
           >
             <RefreshCw size={16} />
             {t("refresh")}

@@ -32,6 +32,12 @@ export function usePlatformSettings(onSaved: () => void) {
       setBusy(false);
     }
   }
+  function refresh() {
+    setDraft(null);
+    setError(null);
+    setSuccess(false);
+    source.refresh();
+  }
   return {
     settings,
     original: source.data,
@@ -41,5 +47,6 @@ export function usePlatformSettings(onSaved: () => void) {
     success,
     change,
     save,
+    refresh,
   };
 }

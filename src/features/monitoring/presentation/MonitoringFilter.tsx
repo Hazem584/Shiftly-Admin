@@ -1,10 +1,8 @@
 import { useState, type FormEvent } from "react";
-import { useAdminRepository } from "../../../app/ServicesProvider";
 import { useLocale } from "../../../core/i18n/LocaleProvider";
-import type { User } from "../../users/domain/models";
-
-const UUID_RE =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+import { ErrorNotice } from "../../../shared/ui/Feedback";
+import { MonitoringSuggestions } from "./MonitoringSuggestions";
+import { useMonitoringUserSearch } from "./useMonitoringUserSearch";
 
 export function MonitoringFilter({
   value,
@@ -13,37 +11,21 @@ export function MonitoringFilter({
   value: string;
   onChange: (value: string) => void;
 }) {
-  const repo = useAdminRepository();
   const { t } = useLocale();
   const [draft, setDraft] = useState(value);
-  const [matches, setMatches] = useState<User[]>([]);
-  const [searching, setSearching] = useState(false);
+  const s = useMonitoringUserSearch(onChange);
 
-  async function submit(e: FormEvent) {
+  function submit(e: FormEvent) {
     e.preventDefault();
-    const trimmed = draft.trim();
-    if (!trimmed || UUID_RE.test(trimmed)) {
-      setMatches([]);
-      onChange(trimmed);
-      return;
-    }
-    setSearching(true);
-    try {
-      const page = await repo.users({
-        page: 1,
-        pageSize: 6,
-        search: trimmed,
-        status: "all",
-      });
-      setMatches(page.items);
-    } finally {
-      setSearching(false);
-    }
+    void s.search(draft);
   }
 
+  const canClear = Boolean(
+    value || s.matches.length > 0 || s.searchedEmpty || s.hint !== null,
+  );
   return (
     <div className="monitor-filter-wrap">
-      <form className="monitor-toolbar" onSubmit={(e) => void submit(e)}>
+      <form className="monitor-toolbar" onSubmit={submit}>
         <label>
           {t("userIdFilter")}
           <input
@@ -54,16 +36,16 @@ export function MonitoringFilter({
             onChange={(e) => setDraft(e.target.value)}
           />
         </label>
-        <button className="secondary" type="submit" disabled={searching}>
+        <button className="secondary" type="submit" disabled={s.searching}>
           {t("applyFilter")}
         </button>
-        {(value || matches.length > 0) && (
+        {canClear && (
           <button
             className="secondary"
             type="button"
             onClick={() => {
               setDraft("");
-              setMatches([]);
+              s.reset();
               onChange("");
             }}
           >
@@ -71,26 +53,19 @@ export function MonitoringFilter({
           </button>
         )}
       </form>
-      {matches.length > 0 && (
-        <ul className="monitor-suggestions" role="listbox">
-          {matches.map((u) => (
-            <li key={u.id}>
-              <button
-                type="button"
-                className="text-button"
-                onClick={() => {
-                  setDraft(u.fullName || u.email || u.id);
-                  setMatches([]);
-                  onChange(u.id);
-                }}
-              >
-                {u.fullName || u.email || u.id}
-                {u.email && u.fullName ? ` (${u.email})` : ""}
-              </button>
-            </li>
-          ))}
-        </ul>
+      <ErrorNotice error={s.error} />
+      {s.hint && <p className="muted" role="status">{s.hint}</p>}
+      {s.searchedEmpty && (
+        <p className="muted" role="status">{t("emptyUsers")}</p>
       )}
+      <MonitoringSuggestions
+        matches={s.matches}
+        onSelect={(u) => {
+          setDraft(u.fullName || u.email || u.id);
+          s.clearMatches();
+          onChange(u.id);
+        }}
+      />
     </div>
   );
 }

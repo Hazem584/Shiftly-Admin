@@ -28,9 +28,12 @@ export function UsersPage({
   const [localRefresh, setLocalRefresh] = useState(0);
   function changed() {
     setTarget(null);
-    state.refresh();
-    setLocalRefresh((n) => n + 1);
-    onChanged?.();
+    if (onChanged) {
+      onChanged();
+    } else {
+      state.refresh();
+      setLocalRefresh((n) => n + 1);
+    }
   }
   function deleted(result: DeletionResult) {
     setNotice(result);

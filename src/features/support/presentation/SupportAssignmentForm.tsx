@@ -28,7 +28,8 @@ export function SupportAssignmentForm({
   const [error, setError] = useState<unknown>(null);
   async function submit(e: FormEvent) {
     e.preventDefault();
-    if (busy) return;
+    const trimmed = reason.trim();
+    if (busy || trimmed.length < 3) return;
     setBusy(true);
     setError(null);
     try {
@@ -36,8 +37,9 @@ export function SupportAssignmentForm({
         revision: ticket.revision,
         status,
         assigneeId: assignee || null,
-        reason: reason.trim(),
+        reason: trimmed,
       });
+      setReason("");
       onSaved();
     } catch (e) {
       setError(e);

@@ -5,6 +5,7 @@
 @import "./features/overview/presentation/overview.css";
 @import "./features/platform/presentation/settings.css";
 @import "./features/users/presentation/users.css";
+@import "./shared/styles/monitoring-shared.css";
 @import "./shared/styles/responsive.css";
 
 @import "./shared/styles/operations.css";
