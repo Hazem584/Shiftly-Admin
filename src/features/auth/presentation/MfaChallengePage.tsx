@@ -4,6 +4,7 @@ import { signOutAdmin } from "../../../core/auth/sign-out";
 import { useLocale } from "../../../core/i18n/LocaleProvider";
 import { LanguageSwitch } from "../../../core/i18n/LanguageSwitch";
 import type { MessageKey } from "../../../core/i18n/messages";
+import "./mfa-challenge.css";
 
 export function MfaChallengePage({
   status,
@@ -31,7 +32,7 @@ export function MfaChallengePage({
       <h1>{t("mfaTitle")}</h1>
       <p>{t(status === "challenge" ? "mfaDescription" : "mfaLoadError")}</p>
       {status === "challenge" ? (
-        <form onSubmit={handleSubmit} className="login-form">
+        <form onSubmit={handleSubmit} className="mfa-form">
           <label>
             {t("mfaCodeLabel")}
             <input
@@ -40,6 +41,7 @@ export function MfaChallengePage({
               autoComplete="one-time-code"
               maxLength={6}
               pattern="\d{6}"
+              placeholder="000000"
               required
               value={code}
               onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
