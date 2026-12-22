@@ -79,3 +79,24 @@
 .login-story .brand {
   justify-content: flex-start;
 }
+.link-button {
+  background: transparent;
+  border: 0;
+  color: #1f5c3e;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 0;
+}
+.link-button:hover { text-decoration: underline; }
+.forgot-link { display: block; margin: -6px 0 18px auto; }
+.link-button.centered { display: block; margin: 16px auto 0; }
+.login-success {
+  background: #edf7f0;
+  border: 1px solid #b6dec2;
+  border-radius: 10px;
+  color: #174c31;
+  font-size: 13px;
+  margin-bottom: 18px;
+  padding: 10px 12px;
+}

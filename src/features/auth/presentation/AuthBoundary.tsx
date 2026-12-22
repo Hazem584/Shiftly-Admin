@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { ShieldCheck } from "lucide-react";
 import { configured } from "../../../core/auth/supabase-client";
 import { useLocale } from "../../../core/i18n/LocaleProvider";
@@ -6,11 +7,15 @@ import { useMfaGate } from "../application/useMfaGate";
 import { useSession } from "../application/useSession";
 import { LoginPage } from "./LoginPage";
 import { MfaChallengePage } from "./MfaChallengePage";
+import { ResetPasswordPage } from "./ResetPasswordPage";
 import { Dashboard } from "../../../app/Dashboard";
+
 export function AuthBoundary() {
   const { t } = useLocale();
-  const { session, loading } = useSession();
-  const mfa = useMfaGate(session);
+  const { session, loading, recoveryMode, clearRecovery } = useSession();
+  const [resetSuccess, setResetSuccess] = useState(false);
+  const mfa = useMfaGate(recoveryMode ? null : session);
+
   if (!configured)
     return (
       <div className="setup">
@@ -29,7 +34,18 @@ export function AuthBoundary() {
       </div>
     );
   if (loading) return <div className="setup">{t("restoring")}</div>;
-  if (!session) return <LoginPage />;
+  if (!session) return <LoginPage resetSuccess={resetSuccess} />;
+  if (recoveryMode) {
+    return (
+      <ResetPasswordPage
+        onDone={() => {
+          clearRecovery();
+          setResetSuccess(true);
+        }}
+        onCancel={clearRecovery}
+      />
+    );
+  }
   if (mfa.status === "checking" || mfa.status === "idle") {
     return <div className="setup">{t("mfaChecking")}</div>;
   }
