@@ -32,7 +32,7 @@ export function AuditPage({ refresh }: { refresh: number }) {
         </div>
       </div>
       <ErrorNotice error={state.error} />
-      {state.loading ? (
+      {!state.data && state.loading ? (
         <Loading />
       ) : (
         !state.error && (

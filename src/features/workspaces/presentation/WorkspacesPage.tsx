@@ -10,7 +10,7 @@ export function WorkspacesPage({ refresh }: { refresh: number }) {
   return (
     <section className="panel">
       <ErrorNotice error={state.error} />
-      {state.loading ? (
+      {!state.data && state.loading ? (
         <Loading />
       ) : (
         !state.error && (

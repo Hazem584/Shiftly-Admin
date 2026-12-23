@@ -5,11 +5,13 @@ import { useResource } from "../../../shared/hooks/useResource";
 import { ErrorNotice, Loading } from "../../../shared/ui/Feedback";
 import { MonitoringFilter } from "./MonitoringFilter";
 import { RequestLogTable } from "./RequestLogTable";
+import { RequestsTrafficPanels } from "./RequestsTrafficPanels";
 import type { MonitoringQuery } from "../domain/models";
 import "./monitoring.css";
+
 export function RequestsPage({ refresh }: { refresh: number }) {
   const repository = useAdminRepository();
-  const { t, number } = useLocale();
+  const { t } = useLocale();
   const [query, setQuery] = useState<MonitoringQuery>({
     page: 1,
     period: "day",
@@ -17,10 +19,7 @@ export function RequestsPage({ refresh }: { refresh: number }) {
     userId: "",
   });
   const state = useResource(
-    useCallback(
-      (signal) => repository.requests(query, signal),
-      [repository, query],
-    ),
+    useCallback((signal) => repository.requests(query, signal), [repository, query]),
     true,
     refresh,
   );
@@ -61,84 +60,13 @@ export function RequestsPage({ refresh }: { refresh: number }) {
         />
       </section>
       <ErrorNotice error={state.error} />
-      {state.loading ? (
+      {!data && state.loading ? (
         <Loading />
       ) : (
         !state.error &&
         data && (
           <>
-            <section className="stats-grid">
-              {(["total", "errors", "averageMs", "p95Ms"] as const).map(
-                (key, i) => (
-                  <article className={`stat-card stat-${i}`} key={key}>
-                    <span>
-                      {t(
-                        key === "total"
-                          ? "requestTotal"
-                          : key === "errors"
-                            ? "requestErrors"
-                            : key,
-                      )}
-                    </span>
-                    <strong>{number(data.summary[key])}</strong>
-                  </article>
-                ),
-              )}
-            </section>
-            <section className="panel monitor-controls">
-              <h2>{t("dailyTraffic")}</h2>
-              <div className="traffic-chart">
-                {data.series.map((row) => (
-                  <div className="traffic-row" key={row.date}>
-                    <time dir="ltr">{row.date}</time>
-                    <div className="traffic-track">
-                      <div
-                        className="traffic-bar"
-                        style={{
-                          width: `${Math.max(1, (row.total / Math.max(...data.series.map((v) => v.total), 1)) * 100)}%`,
-                        }}
-                      />
-                    </div>
-                    <span>
-                      {number(row.total)} · {t("requestErrors")}:{" "}
-                      {number(row.errors)}
-                    </span>
-                  </div>
-                ))}
-              </div>
-              {!data.series.length && <p className="empty">{t("noLogs")}</p>}
-            </section>
-            <section className="panel">
-              <h2 className="monitor-title">{t("endpoints")}</h2>
-              <div className="table-scroll">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>{t("method")}</th>
-                      <th>{t("route")}</th>
-                      <th>{t("requestTotal")}</th>
-                      <th>{t("requestErrors")}</th>
-                      <th>{t("averageMs")}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {data.endpoints.map((row) => (
-                      <tr key={`${row.method}:${row.route}`}>
-                        <td>
-                          <code>{row.method}</code>
-                        </td>
-                        <td>
-                          <code dir="ltr">{row.route}</code>
-                        </td>
-                        <td>{number(row.total)}</td>
-                        <td>{number(row.errors)}</td>
-                        <td>{number(row.averageMs)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </section>
+            <RequestsTrafficPanels data={data} />
             <RequestLogTable
               items={data.items}
               page={query.page}

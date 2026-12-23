@@ -32,7 +32,7 @@ export function useMfaGate(session: Session | null) {
     return () => {
       active = false;
     };
-  }, [session?.user.id, session?.access_token, attempt]);
+  }, [session?.user.id, attempt]);
 
   const retry = useCallback(() => setAttempt((n) => n + 1), []);
 

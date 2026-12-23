@@ -28,7 +28,9 @@ export function SupportDetails({
     tick,
   );
   useEffect(() => {
-    const timer = setInterval(() => setTick((n) => n + 1), 20000);
+    const timer = setInterval(() => {
+      if (!document.hidden) setTick((n) => n + 1);
+    }, 20000);
     return () => clearInterval(timer);
   }, []);
   function changed() {

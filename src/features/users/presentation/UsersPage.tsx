@@ -63,7 +63,7 @@ export function UsersPage({
           onSearch={state.search}
         />
         <ErrorNotice error={state.error} />
-        {state.loading ? (
+        {!state.data && state.loading ? (
           <Loading />
         ) : (
           !state.error && (

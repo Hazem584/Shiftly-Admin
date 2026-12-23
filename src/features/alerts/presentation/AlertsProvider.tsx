@@ -3,6 +3,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useMemo,
   useRef,
   type ReactNode,
 } from "react";
@@ -88,12 +89,10 @@ export function AlertsProvider({
     } catch { /* ignore storage errors */ }
     loaded.current = true;
   }, [resource.data]);
-  return (
-    <Context.Provider
-      value={{ data: resource.data, error: resource.error, refresh: resource.refresh, open: onOpen }}
-    >
-      {children}
-    </Context.Provider>
+  const value = useMemo(
+    () => ({ data: resource.data, error: resource.error, refresh: resource.refresh, open: onOpen }),
+    [resource.data, resource.error, resource.refresh, onOpen],
   );
+  return <Context.Provider value={value}>{children}</Context.Provider>;
 }
 export const useAlerts = () => useContext(Context);

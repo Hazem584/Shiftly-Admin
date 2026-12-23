@@ -19,35 +19,42 @@ export function OverviewPage({
   const { can } = usePermissions();
   const state = useOverview(refresh);
   if (state.error) return <ErrorNotice error={state.error} />;
-  if (!state.data) return <Loading />;
   return (
     <>
-      <StatusBanner
-        settings={state.data.status}
-        onManage={() => onNavigate("settings")}
-      />
-      <StatisticsGrid data={state.data} />
+      {!state.data ? (
+        <Loading />
+      ) : (
+        <>
+          <StatusBanner
+            settings={state.data.status}
+            onManage={() => onNavigate("settings")}
+          />
+          <StatisticsGrid data={state.data} />
+        </>
+      )}
       <RetentionFunnelPanel refresh={refresh} />
-      <div className="overview-grid">
-        <QuickActions onNavigate={onNavigate} />
-        <section className="panel health-panel">
-          <span className="eyebrow">{t("userExperience")}</span>
-          <h2>{t("messageTitle")}</h2>
-          <p>{t("messageDetail")}</p>
-          <div className="announcement-preview">
-            {state.data.status.announcement || t("noAnnouncement")}
-          </div>
-          {can("settings.read") && (
-            <button
-              className="secondary"
-              onClick={() => onNavigate("settings")}
-            >
-              {t("editMessage")}
-              <ArrowUpLeft className="directional" size={16} />
-            </button>
-          )}
-        </section>
-      </div>
+      {state.data && (
+        <div className="overview-grid">
+          <QuickActions onNavigate={onNavigate} />
+          <section className="panel health-panel">
+            <span className="eyebrow">{t("userExperience")}</span>
+            <h2>{t("messageTitle")}</h2>
+            <p>{t("messageDetail")}</p>
+            <div className="announcement-preview">
+              {state.data.status.announcement || t("noAnnouncement")}
+            </div>
+            {can("settings.read") && (
+              <button
+                className="secondary"
+                onClick={() => onNavigate("settings")}
+              >
+                {t("editMessage")}
+                <ArrowUpLeft className="directional" size={16} />
+              </button>
+            )}
+          </section>
+        </div>
+      )}
     </>
   );
 }

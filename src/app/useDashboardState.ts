@@ -19,7 +19,7 @@ export function useDashboardState() {
   const authorization = useResource(
     useCallback((signal) => repository.authorize(signal), [repository]),
     true,
-    refresh,
+    0,
   );
   const authError = authorization.error;
   const authDenied =
@@ -64,7 +64,9 @@ export function useDashboardState() {
 
   useEffect(() => {
     if (authDenied) return;
-    const timer = setInterval(() => setRefresh((n) => n + 1), ADMIN_AUTO_REFRESH_MS);
+    const timer = setInterval(() => {
+      if (!document.hidden) setRefresh((n) => n + 1);
+    }, ADMIN_AUTO_REFRESH_MS);
     return () => clearInterval(timer);
   }, [authDenied]);
 
@@ -83,7 +85,7 @@ export function useDashboardState() {
 
   function reload() {
     setRefresh((n) => n + 1);
-    if (!authorized) authorization.refresh();
+    authorization.refresh();
   }
 
   return {
